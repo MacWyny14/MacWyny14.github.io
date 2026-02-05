@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Para Carla - Eres Mi Todo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="amor.css">
+</head>
+
+<body>
+    <!-- Música de fondo -->
+    <audio id="bgMusic" loop>
+        <source src="Music/LATIN MAFIA - Siento que merezco más (Video Oficial).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Botón control de música -->
+    <button id="musicToggle" class="music-btn" aria-label="Controlar música">
+        🔇
+    </button>
+
+    <!-- Pétalos flotantes de fondo -->
+    <div class="petals-container" id="petals"></div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Esta página es para ti...</p>
+            <h1 class="hero-title">Carla</h1>
+            <p class="hero-tagline">Mi persona favorita en el mundo 💕</p>
+            <div class="scroll-indicator">
+                <span>Desliza para descubrir</span>
+                <div class="scroll-arrow">↓</div>
+            </div>
+        </div>
+        <div class="hero-hearts">
+            <span class="floating-heart" style="--delay: 0s; --x: 10%;">💗</span>
+            <span class="floating-heart" style="--delay: 1s; --x: 25%;">💕</span>
+            <span class="floating-heart" style="--delay: 2s; --x: 75%;">💖</span>
+            <span class="floating-heart" style="--delay: 0.5s; --x: 90%;">💘</span>
+            <span class="floating-heart" style="--delay: 1.5s; --x: 50%;">💝</span>
+        </div>
+    </section>
+
+    <!-- ========== SLIDER INFINITO DE FOTOS ========== -->
+    <section class="infinite-slider-section">
+        <div class="section-header">
+            <span class="section-icon">💫</span>
+            <h2>Momentos que atesoro</h2>
+        </div>
+        <div class="slider-wrapper">
+            <div class="slider-container">
+                <div class="images-track">
+                    <!-- Primer set de imágenes -->
+                    <img src="IMG/IMG_2386.JPEG" alt="Momento 1">
+                    <img src="IMG/IMG_2549.JPEG" alt="Momento 2">
+                    <img src="IMG/IMG_2655.JPEG" alt="Momento 3">
+                    <img src="IMG/IMG_2679.JPEG" alt="Momento 4">
+                    <img src="IMG/IMG_2057.JPEG" alt="Momento 5">
+                    <img src="IMG/IMG_2025.JPEG" alt="Momento 6">
+                    <img src="IMG/7b9fa11f-15ec-4fcf-af76-450e5689cb0b.jpg" alt="Momento 7">
+                    <img src="IMG/IMG_0033.JPEG" alt="Momento 8">
+                    <img src="IMG/IMG_0265.JPG" alt="Momento 9">
+                    <img src="IMG/IMG_1155.JPEG" alt="Momento 10">
+                    <img src="IMG/IMG-20250216-WA0036_Original.JPEG" alt="Momento 11">
+                    <img src="IMG/d5fe4bc4-08ff-40f8-8416-7cf09ad2ac6f.jpg" alt="Momento 12">
+                    <img src="IMG/4d7cf403-4d73-45da-b530-990d8731afab.jpg" alt="Momento 13">
+                    <img src="IMG/F26EC372-A35E-449E-AEAD-A8B57F1EE0E4.JPG" alt="Momento 14">
+                    <img src="IMG/IMG_0981.JPEG" alt="Momento 15">
+
+                    <!-- Duplicado para efecto infinito (mismas imágenes) -->
+                    <img src="IMG/IMG_2386.JPEG" alt="Momento 1">
+                    <img src="IMG/IMG_2549.JPEG" alt="Momento 2">
+                    <img src="IMG/IMG_2655.JPEG" alt="Momento 3">
+                    <img src="IMG/IMG_2679.JPEG" alt="Momento 4">
+                    <img src="IMG/IMG_2057.JPEG" alt="Momento 5">
+                    <img src="IMG/IMG_2025.JPEG" alt="Momento 6">
+                    <img src="IMG/7b9fa11f-15ec-4fcf-af76-450e5689cb0b.jpg" alt="Momento 7">
+                    <img src="IMG/IMG_0033.JPEG" alt="Momento 8">
+                    <img src="IMG/IMG_0265.JPG" alt="Momento 9">
+                    <img src="IMG/IMG_1155.JPEG" alt="Momento 10">
+                    <img src="IMG/IMG-20250216-WA0036_Original.JPEG" alt="Momento 11">
+                    <img src="IMG/d5fe4bc4-08ff-40f8-8416-7cf09ad2ac6f.jpg" alt="Momento 12">
+                    <img src="IMG/4d7cf403-4d73-45da-b530-990d8731afab.jpg" alt="Momento 13">
+                    <img src="IMG/F26EC372-A35E-449E-AEAD-A8B57F1EE0E4.JPG" alt="Momento 14">
+                    <img src="IMG/IMG_0981.JPEG" alt="Momento 15">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== POR QUÉ ERES IMPORTANTE ========== -->
+    <section class="importance-section">
+        <div class="section-header">
+            <span class="section-icon">✨</span>
+            <h2>Por qué eres importante para mí</h2>
+        </div>
+
+        <div class="cards-container">
+            <div class="importance-card" data-number="1">
+                <div class="card-icon">🌟</div>
+                <h3>Mi luz en los días oscuros</h3>
+                <p>Cuando todo parece complicado, tu sonrisa me recuerda que hay algo hermoso por lo cual seguir
+                    adelante.</p>
+            </div>
+
+            <div class="importance-card" data-number="2">
+                <div class="card-icon">🏠</div>
+                <h3>Mi hogar</h3>
+                <p>No importa dónde esté, contigo me siento en casa. Eres mi lugar seguro en este mundo.</p>
+            </div>
+
+            <div class="importance-card" data-number="3">
+                <div class="card-icon">💭</div>
+                <h3>Mi primer pensamiento</h3>
+                <p>Cuando despierto, pienso en ti. Cuando duermo, sueño contigo. Eres parte de cada momento de mi día.
+                </p>
+            </div>
+
+            <div class="importance-card" data-number="4">
+                <div class="card-icon">🎯</div>
+                <h3>Mi motivación</h3>
+                <p>Quiero ser mejor persona cada día, y eso es gracias a ti. Me inspiras a dar lo mejor de mí.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== POR QUÉ TE AMO ========== -->
+    <section class="love-section">
+        <div class="section-header light">
+            <span class="section-icon">💖</span>
+            <h2>Por qué te amo</h2>
+        </div>
+
+        <div class="love-reasons">
+            <div class="love-reason">
+                <span class="reason-emoji">😊</span>
+                <div class="reason-content">
+                    <h3>Tu sonrisa</h3>
+                    <p>Esa sonrisa tuya que ilumina todo a su alrededor. Cuando sonríes, mi corazón late más rápido.</p>
+                </div>
+            </div>
+
+            <div class="love-reason">
+                <span class="reason-emoji">💪</span>
+                <div class="reason-content">
+                    <h3>Tu fuerza</h3>
+                    <p>Admiro lo fuerte y valiente que eres. Enfrentas todo con una determinación que me inspira.</p>
+                </div>
+            </div>
+
+            <div class="love-reason">
+                <span class="reason-emoji">🤗</span>
+                <div class="reason-content">
+                    <h3>Tu cariño</h3>
+                    <p>La forma en que me haces sentir querido y especial. Cada abrazo tuyo es mi lugar favorito.</p>
+                </div>
+            </div>
+
+            <div class="love-reason">
+                <span class="reason-emoji">😂</span>
+                <div class="reason-content">
+                    <h3>Tu risa</h3>
+                    <p>Me encanta hacerte reír y escuchar esa risa que me llena el alma de felicidad.</p>
+                </div>
+            </div>
+
+            <div class="love-reason">
+                <span class="reason-emoji">🌈</span>
+                <div class="reason-content">
+                    <h3>Tu forma de ver el mundo</h3>
+                    <p>Ves la vida de una manera única y especial. Contigo todo es más colorido y emocionante.</p>
+                </div>
+            </div>
+
+            <div class="love-reason">
+                <span class="reason-emoji">💫</span>
+                <div class="reason-content">
+                    <h3>Simplemente eres tú</h3>
+                    <p>No necesito más razones. Te amo por ser exactamente quien eres, con todo lo que eso significa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALERÍA DE FOTOS ========== -->
+    <section class="gallery-section">
+        <div class="section-header">
+            <span class="section-icon">📸</span>
+            <h2>Nuestros Momentos</h2>
+        </div>
+        <p class="gallery-subtitle">Desliza para ver nuestros recuerdos más especiales</p>
+
+        <div class="focus-gallery" id="photoGallery">
+            <div class="gallery-item">
+                <div class="item-placeholder">
+                    <img src="IMG/IMG_2067.JPEG" alt="Momento 1">
+                </div>
+                <p class="item-caption">Nuestro primer momento juntos</p>
+            </div>
+            <div class="gallery-item">
+                <div class="item-placeholder">
+                    <img src="IMG/IMG_0151.PNG" alt="Momento 2">
+                </div>
+                <p class="item-caption">Tu sonrisa favorita</p>
+            </div>
+            <div class="gallery-item">
+                <div class="item-placeholder">
+                    <img src="IMG/IMG_1215.JPEG" alt="Momento 3">
+                </div>
+                <p class="item-caption">Aventuras juntos</p>
+            </div>
+            <div class="gallery-item">
+                <div class="item-placeholder">
+                    <img src="IMG/IMG-20250216-WA0036_Original.JPEG" alt="Momento 4">
+                </div>
+                <p class="item-caption">Momentos de felicidad</p>
+            </div>
+            <div class="gallery-item">
+                <div class="item-placeholder">
+                    <img src="IMG/IMG_1192.JPEG" alt="Momento 5">
+                </div>
+                <p class="item-caption">Recuerdos especiales</p>
+            </div>
+            <div class="gallery-item">
+                <div class="item-placeholder">
+                    <img src="IMG/IMG_1297.JPEG" alt="Momento 6">
+                </div>
+                <p class="item-caption">Juntos por siempre 💕</p>
+            </div>
+        </div>
+
+        <div class="gallery-instructions">
+            <span>← Usa las flechas o arrastra para navegar →</span>
+        </div>
+    </section>
+
+    <!-- ========== MENSAJE ESPECIAL ========== -->
+    <section class="special-message">
+        <div class="message-content">
+            <span class="big-heart">💕</span>
+            <h2>Mi Princesita</h2>
+            <p class="message-text">
+                Cada día que pasa me doy cuenta de lo afortunado que soy de tenerte en mi vida, pero también me doy
+                cuenta de lo mucho que me he equivocado. Sé que no siempre te he tratado como mereces y que, en muchas
+                ocasiones, no he sabido valorarte por la mujer increíble que eres.
+                Me duele reconocer que he sido difícil y que no siempre he estado a la altura de tu amor. Por eso, hoy
+                quiero pedirte perdón de corazón. Eres mi compañera, mi confidente y el amor de mi vida; lo que menos
+                quiero es perderte.
+                Perdoname por siempre estar callado por no demostrarte el amor que te tengo eres mi luz, si te vas todo
+                se desvanecera en mi vida, me importas demasiado y se que todas las peleas que tenemos siempre me quedo
+                en silencio por eso piensas que yo espero a que tu me hables pero no es asi soy asi por la forma en que
+                crecí como fue mi infancia y te prometo ya no estar más en silencio no puedo alejarme de ti no por
+                costumbre es porque te amo y te quiero eres una chica increíble y muy alegre, pensativa y muy bonita no
+                pienses que estar asi en tiempo separados mi amor por ti se acaba ya te dije que tu siempre estaras en
+                ese pedestal en lo alto hasta que tu sola te bajes
+                Gracias por seguir ahí a pesar de mis errores, por ser tú y por hacer que cada momento sea especial.
+                Prometo esforzarme cada día para demostrarte que sí te valoro y que eres lo más importante para mí.
+
+            </p>
+            <p class="signature">Con todo mi amor,<br><span class="script-name">Tu gordito</span></p>
+        </div>
+    </section>
+
+    <!-- ========== CALL TO ACTION ========== -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <p class="cta-text">¿Lista para la sorpresa de San Valentín?</p>
+            <a href="sorpresa.html" class="cta-button">
+                <span>Ver mi sorpresa 💌</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Hecho con 💖 para ti</p>
+        <p class="year">MacWyny 2026</p>
+    </footer>
+
+    <script src="amor.js"></script>
+</body>
+
+</html>

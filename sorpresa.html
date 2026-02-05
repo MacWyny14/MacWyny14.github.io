@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Para Carla - San Valentín 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Música de fondo -->
+    <!-- Música de fondo -->
+    <audio id="bgMusic" loop>
+        <source src="Music/Aquel nap ZzZ - Rauw Alejandro, (Rich x Marge) It_ Welcome to derry.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Botón control de música -->
+    <button id="musicToggle" class="music-btn" aria-label="Controlar música">
+        🔇
+    </button>
+
+
+    <!-- Pétalos flotantes de fondo -->
+    <div class="petals-container" id="petals"></div>
+
+    <!-- ========== SECCIÓN 1: SOBRE CON CARTA ========== -->
+    <section class="screen screen-1 active" id="screen1">
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="letter">
+                    <p class="letter-text">Te tengo una sorpresa.</p>
+                    <p class="letter-text">Para descubrirla<br>da click sobre el<br>corazón</p>
+                    <div class="heart-button" id="heartButton">
+                        <svg viewBox="0 0 32 29.6">
+                            <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                            c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="envelope-front">
+                    <div class="envelope-flap"></div>
+                    <div class="stamp">
+                        <span>❤</span>
+                    </div>
+                    <div class="envelope-details">
+                        <p class="from">De: <span class="script-font">Tu gordito</span></p>
+                        <p class="to">Para: <span class="script-font">Carla</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 2: VALENTINE EDITION ========== -->
+    <section class="screen screen-2" id="screen2">
+        <div class="newspaper">
+            <header class="newspaper-header">
+                <span class="header-left">EDICIÓN ESPECIAL</span>
+                <span class="header-center">LOVE JOURNAL</span>
+                <span class="header-right">FEBRERO 2026</span>
+            </header>
+            <div class="newspaper-subheader">
+                <span>14 DE FEBRERO DEL 2026</span>
+                <span>ME GUSTAS MUCHO</span>
+                <span>JUNTOS POR SIEMPRE</span>
+            </div>
+
+            <div class="main-title">
+                <span class="cupid-emoji cupid-left">💘</span>
+                <h1 class="valentine-title">Valentine Edition</h1>
+                <span class="cupid-emoji cupid-right">💘</span>
+            </div>
+
+            <div class="will-you-be">
+                <p class="will-text">WILL YOU BE MY</p>
+                <p class="valentine-script">Valentine?</p>
+                <span class="heart-icon">💕</span>
+            </div>
+
+            <div class="distribution">
+                <p>DISTRIBUCIÓN:</p>
+                <p class="special-person">EXCLUSIVA PARA LA PERSONA MÁS ESPECIAL</p>
+                <p class="name-highlight">Carla</p>
+            </div>
+
+            <div class="content-section">
+                <div class="article">
+                    <div class="article-header">
+                        <span class="article-title">Diario de amor</span>
+                        <span class="article-subtitle">San Valentín</span>
+                    </div>
+                    <p class="article-text">
+                        Después de que el mundo hiciera su magia y los caminos se cruzaran,
+                        quedó claro algo: quiero vivir este 14 de febrero contigo. Mi corazón
+                        —la única fuente confiable en estos temas— lo tiene claro desde hace tiempo.
+                        Quiero un San Valentín a tu lado, lleno de amor, risas sinceras y
+                        momentos que se queden grabados.
+                    </p>
+                </div>
+                <div class="photo-frame">
+                    <div class="photo-placeholder" id="photoPlaceholder">
+                        <img src="IMG/d5fe4bc4-08ff-40f8-8416-7cf09ad2ac6f.jpg" alt="Nosotros"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
+                    </div>
+                    <p class="photo-caption">¿Aceptas la misión de<br>ser mi San Valentín?</p>
+                    <span class="love-tag">love</span>
+                </div>
+            </div>
+
+            <div class="coupons-section">
+                <div class="coupon">
+                    <div class="coupon-side"></div>
+                    <div class="coupon-content">
+                        <p class="coupon-label">CUPÓN PARA:</p>
+                        <p class="coupon-text">Una cita sorpresa</p>
+                    </div>
+                    <div class="coupon-side"></div>
+                </div>
+                <div class="coupon">
+                    <div class="coupon-side"></div>
+                    <div class="coupon-content">
+                        <p class="coupon-label">CUPÓN PARA:</p>
+                        <p class="coupon-text">Una cena sorpresa</p>
+                    </div>
+                    <div class="coupon-side"></div>
+                </div>
+            </div>
+
+            <button class="continue-btn" id="continueBtn1">Continuar ❤</button>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 3: 5 RAZONES ========== -->
+    <section class="screen screen-3" id="screen3">
+        <div class="reasons-container">
+            <header class="reasons-header">
+                <span>EDICIÓN ESPECIAL</span>
+                <span>AIREK_DESIGN</span>
+                <span>FEBRERO 2026</span>
+            </header>
+            <div class="reasons-subheader">
+                <span>14 DE FEBRERO DEL 2026</span>
+                <span>ME GUSTAS MUCHO</span>
+                <span>JUNTOS POR SIEMPRE</span>
+            </div>
+
+            <div class="reasons-title">
+                <span class="number-05">05</span>
+                <span class="reasons-text">Razones<br>por las que eres</span>
+            </div>
+            <p class="perfect-choice">Mi elección Perfecta</p>
+
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <span class="reason-number">1</span>
+                    <div class="heart-divider">❤</div>
+                    <p>Tienes la sonrisa más linda del universo.</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-number">3</span>
+                    <div class="heart-divider">❤</div>
+                    <p>Contigo, cualquier día se siente especial.</p>
+                </div>
+                <div class="reason-card full-width">
+                    <div class="heart-divider big">❤</div>
+                    <span class="reason-number center">2</span>
+                    <p>Haces que mi corazón lata más rápido cada vez que te pienso</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-number">4</span>
+                    <div class="heart-divider">❤</div>
+                    <p>Eres mi persona favorita para compartir momentos.</p>
+                </div>
+                <div class="reason-card">
+                    <div class="heart-divider">❤</div>
+                    <span class="reason-number">5</span>
+                    <p>No imagino a nadie más a mi lado en este San Valentín</p>
+                </div>
+            </div>
+
+            <div class="signs-section">
+                <p class="signs-title">SEÑALES DE QUE</p>
+                <p class="must-say-yes">Debes decir "Sí"</p>
+                <p class="studies-text">Estudios recientes han demostrado que:</p>
+
+                <div class="signs-cards">
+                    <div class="sign-card">
+                        <p>Si estas leyendo esto, significa que el destino nos ha unido.</p>
+                    </div>
+                    <div class="sign-card">
+                        <p>Si has sonreído al menos una vez, es una señal obvia.</p>
+                    </div>
+                    <div class="sign-card">
+                        <p>Si te gusta el romance, somos un match perfecto.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="continue-btn" id="continueBtn2">La Gran Pregunta ❤</button>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 4: LA GRAN PREGUNTA ========== -->
+    <section class="screen screen-4" id="screen4">
+        <div class="question-container">
+            <header class="question-header">
+                <span>EDICIÓN ESPECIAL</span>
+                <span>AIREK_DESIGN</span>
+                <span>FEBRERO 2026</span>
+            </header>
+            <div class="question-subheader">
+                <span>14 DE FEBRERO DEL 2026</span>
+                <span>ME GUSTAS MUCHO</span>
+                <span>JUNTOS POR SIEMPRE</span>
+            </div>
+
+            <span class="cupid-emoji-corner top-left">💘</span>
+            <span class="cupid-emoji-corner top-right">💘</span>
+
+            <h2 class="big-question-title">La gran pregunta</h2>
+
+            <div class="question-text">
+                <p>Después de analizar los hechos, recopilar datos y comprobar la química innegable entre nosotros...
+                </p>
+                <p>Así que ahora sí...</p>
+                <p>con el corazón en la mano</p>
+                <p>y una sonrisa nerviosa:</p>
+            </div>
+
+            <div class="the-question">
+                <p class="quieres">Quieres ser mi</p>
+                <p class="san-valentin-script">San Valentín?</p>
+            </div>
+
+            <p class="choose-response">Elige tu respuesta:</p>
+
+            <div class="response-buttons">
+                <button class="response-btn" id="yesBtn1">OBVIO, LO ESTABA ESPERANDO</button>
+                <button class="response-btn" id="yesBtn2">SI! POR SUPUESTOOO</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 5: CELEBRACIÓN ========== -->
+    <section class="screen screen-5" id="screen5">
+        <div class="celebration-container">
+            <div class="hearts-explosion" id="heartsExplosion"></div>
+            <h1 class="celebration-title">¡Sabía que dirías que sí!</h1>
+            <p class="celebration-text">Este será el mejor San Valentín de nuestras vidas</p>
+            <div class="big-heart-animation">
+                <span>💕</span>
+            </div>
+            <p class="love-message">Te amo Mucho mi, Princesita ❤</p>
+            <div class="floating-hearts">
+                <span>💗</span>
+                <span>💕</span>
+                <span>💖</span>
+                <span>💘</span>
+                <span>💝</span>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

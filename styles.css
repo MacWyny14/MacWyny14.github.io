@@ -1,0 +1,1503 @@
+/* ============================================
+   SAN VALENTÍN - ESTILOS PRINCIPALES
+   ============================================ */
+
+:root {
+    --pink-light: #fce4ec;
+    --pink-medium: #f8bbd9;
+    --pink-dark: #e91e63;
+    --pink-envelope: #f48fb1;
+    --red-primary: #c62828;
+    --red-dark: #8b0000;
+    --cream: #fff8f0;
+    --gold: #d4af37;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 50%, #fce4ec 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Pétalos flotantes */
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(ellipse at center, #ffb6c1 0%, #ff69b4 100%);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.7;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg) translateX(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg) translateX(100px);
+        opacity: 0.3;
+    }
+}
+
+/* ============================================
+   PANTALLAS/SECCIONES
+   ============================================ */
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* ============================================
+   SECCIÓN 1: SOBRE CON CARTA
+   ============================================ */
+
+.screen-1 {
+    background: linear-gradient(180deg, #fce4ec 0%, #f8bbd9 100%);
+}
+
+.envelope-container {
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 350px;
+    height: 250px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+}
+
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #f48fb1 0%, #ec407a 100%);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(145deg, #f8bbd9 0%, #f48fb1 100%);
+    border-radius: 0 0 10px 10px;
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: -75px;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(145deg, #f48fb1 0%, #ec407a 100%);
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    transform-origin: bottom;
+    transition: transform 0.6s ease;
+    z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.letter {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 200px;
+    background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-radius: 5px;
+    padding: 25px;
+    text-align: center;
+    z-index: 2;
+    transition: transform 0.8s ease 0.3s;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.envelope.open .letter {
+    transform: translateX(-50%) translateY(-180px);
+}
+
+.letter-text {
+    font-size: 1.1rem;
+    color: #2e7d32;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.heart-button {
+    width: 60px;
+    height: 60px;
+    margin: 20px auto;
+    cursor: pointer;
+    animation: pulse 1.5s ease infinite;
+    transition: transform 0.3s ease;
+}
+
+.heart-button svg {
+    fill: #e91e63;
+    filter: drop-shadow(0 5px 15px rgba(233, 30, 99, 0.5));
+}
+
+.heart-button:hover {
+    transform: scale(1.2);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.stamp {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 50px;
+    height: 60px;
+    background: #fff;
+    border: 3px dashed #c62828;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    border-radius: 3px;
+}
+
+.envelope-details {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    text-align: left;
+}
+
+.envelope-details p {
+    font-size: 0.9rem;
+    color: #880e4f;
+    margin: 5px 0;
+}
+
+.script-font {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.5rem;
+}
+
+/* ============================================
+   SECCIÓN 2: VALENTINE EDITION
+   ============================================ */
+
+.screen-2 {
+    background: var(--pink-light);
+    padding: 10px;
+}
+
+.newspaper {
+    background: var(--pink-medium);
+    max-width: 450px;
+    width: 100%;
+    padding: 15px;
+    border: 3px solid var(--red-dark);
+    position: relative;
+}
+
+.newspaper-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--red-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--red-dark);
+}
+
+.newspaper-subheader {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.55rem;
+    color: var(--red-dark);
+    padding: 5px 0;
+    border-bottom: 2px solid var(--red-dark);
+}
+
+.main-title {
+    text-align: center;
+    padding: 15px 0;
+    position: relative;
+}
+
+.valentine-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--red-dark);
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cupid {
+    position: absolute;
+    width: 60px;
+    height: auto;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.cupid-left {
+    left: -10px;
+}
+
+.cupid-right {
+    right: -10px;
+    transform: translateY(-50%) scaleX(-1);
+}
+
+/* Cupid emojis - reemplazan las imágenes */
+.cupid-emoji {
+    position: absolute;
+    font-size: 2.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: float 3s ease-in-out infinite;
+}
+
+.cupid-emoji.cupid-left {
+    left: 10px;
+}
+
+.cupid-emoji.cupid-right {
+    right: 10px;
+    animation-delay: 1.5s;
+}
+
+.cupid-emoji-corner {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.6;
+    animation: float 3s ease-in-out infinite;
+}
+
+.cupid-emoji-corner.top-left {
+    top: 80px;
+    left: 15px;
+}
+
+.cupid-emoji-corner.top-right {
+    top: 80px;
+    right: 15px;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(-50%);
+    }
+
+    50% {
+        transform: translateY(-60%);
+    }
+}
+
+.will-you-be {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.will-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--red-dark);
+    font-style: italic;
+}
+
+.valentine-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: var(--red-primary);
+    line-height: 1;
+}
+
+.heart-icon {
+    font-size: 1.5rem;
+    animation: pulse 1.5s ease infinite;
+    display: inline-block;
+}
+
+.distribution {
+    text-align: center;
+    margin: 15px 0;
+    padding: 10px;
+    border-top: 1px solid var(--red-dark);
+    border-bottom: 1px solid var(--red-dark);
+}
+
+.distribution p {
+    font-size: 0.7rem;
+    color: var(--red-dark);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.special-person {
+    font-style: italic;
+}
+
+.name-highlight {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2rem !important;
+    text-transform: none !important;
+    color: var(--red-primary) !important;
+}
+
+.content-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 15px 0;
+    padding: 15px;
+    background: var(--cream);
+    border: 1px solid var(--red-dark);
+}
+
+.article-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--red-dark);
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+}
+
+.article-title,
+.article-subtitle {
+    font-size: 0.7rem;
+    color: var(--red-dark);
+    font-style: italic;
+}
+
+.article-text {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #333;
+    text-align: justify;
+}
+
+.photo-frame {
+    position: relative;
+    padding: 10px;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(135deg, #81c784 0%, #4caf50 100%);
+    border: 3px solid #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 0.8rem;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.photo-placeholder span {
+    font-size: 2rem;
+}
+
+.photo-caption {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #fff;
+    background: var(--red-primary);
+    padding: 8px;
+    margin-top: 10px;
+    border-radius: 3px;
+}
+
+.love-tag {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-family: 'Pinyon Script', cursive;
+    color: var(--red-primary);
+    font-size: 1rem;
+}
+
+.coupons-section {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.coupon {
+    display: flex;
+    background: var(--red-primary);
+    border-radius: 5px;
+    overflow: hidden;
+    width: 45%;
+}
+
+.coupon-side {
+    width: 20px;
+    background: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 5px,
+            #fff 5px,
+            #fff 10px);
+}
+
+.coupon-content {
+    padding: 10px;
+    text-align: center;
+    flex: 1;
+}
+
+.coupon-label {
+    font-size: 0.6rem;
+    color: #ffcdd2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.coupon-text {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+.continue-btn {
+    display: block;
+    width: 80%;
+    margin: 20px auto;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, var(--red-primary) 0%, #d32f2f 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(198, 40, 40, 0.4);
+}
+
+.continue-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(198, 40, 40, 0.5);
+}
+
+/* ============================================
+   SECCIÓN 3: 5 RAZONES
+   ============================================ */
+
+.screen-3 {
+    background: var(--pink-light);
+}
+
+.reasons-container {
+    background: var(--red-primary);
+    max-width: 450px;
+    width: 100%;
+    padding: 15px;
+    color: #fff;
+}
+
+.reasons-header,
+.reasons-subheader {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.reasons-title {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.number-05 {
+    font-size: 4rem;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+}
+
+.reasons-text {
+    font-size: 1.5rem;
+    font-style: italic;
+}
+
+.perfect-choice {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    text-align: center;
+    color: var(--pink-light);
+    margin-bottom: 20px;
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.reason-card {
+    background: var(--pink-light);
+    color: var(--red-dark);
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    border: 2px solid var(--red-dark);
+}
+
+.reason-card.full-width {
+    grid-column: 1 / -1;
+}
+
+.reason-number {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--red-primary);
+}
+
+.reason-number.center {
+    position: relative;
+    top: auto;
+    left: auto;
+}
+
+.heart-divider {
+    color: var(--red-primary);
+    font-size: 1.5rem;
+    margin: 5px 0;
+}
+
+.heart-divider.big {
+    font-size: 2rem;
+}
+
+.reason-card p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.signs-section {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.signs-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.must-say-yes {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: var(--pink-light);
+    margin: 10px 0;
+}
+
+.studies-text {
+    font-size: 0.8rem;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.signs-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.sign-card {
+    background: var(--pink-light);
+    color: var(--red-dark);
+    padding: 15px 10px;
+    font-size: 0.75rem;
+    border: 1px solid var(--red-dark);
+}
+
+/* ============================================
+   SECCIÓN 4: LA GRAN PREGUNTA
+   ============================================ */
+
+.screen-4 {
+    background: linear-gradient(180deg, #fce4ec 0%, #f8bbd9 100%);
+}
+
+.question-container {
+    background: var(--pink-light);
+    max-width: 450px;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    border: 3px solid var(--red-dark);
+}
+
+.question-header,
+.question-subheader {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6rem;
+    color: var(--red-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--red-dark);
+}
+
+.cupid-corner {
+    position: absolute;
+    width: 80px;
+    opacity: 0.6;
+}
+
+.cupid-corner.top-left {
+    top: 60px;
+    left: 10px;
+}
+
+.cupid-corner.top-right {
+    top: 60px;
+    right: 10px;
+    transform: scaleX(-1);
+}
+
+.big-question-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--red-dark);
+    margin: 30px 0 20px;
+    font-weight: 700;
+}
+
+.question-text {
+    margin: 20px auto;
+    max-width: 350px;
+}
+
+.question-text p {
+    font-size: 1rem;
+    color: #555;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.the-question {
+    margin: 30px 0;
+}
+
+.quieres {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--red-dark);
+    font-style: italic;
+}
+
+.san-valentin-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: var(--red-primary);
+    line-height: 1;
+    animation: glow 2s ease infinite;
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        text-shadow: 0 0 20px rgba(233, 30, 99, 0.5);
+    }
+
+    50% {
+        text-shadow: 0 0 40px rgba(233, 30, 99, 0.8);
+    }
+}
+
+.choose-response {
+    font-size: 0.9rem;
+    color: #777;
+    font-style: italic;
+    margin: 20px 0;
+}
+
+.response-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.response-btn {
+    padding: 18px 30px;
+    background: linear-gradient(135deg, var(--red-primary) 0%, #d32f2f 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(198, 40, 40, 0.4);
+}
+
+.response-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 30px rgba(198, 40, 40, 0.6);
+}
+
+/* ============================================
+   SECCIÓN 5: CELEBRACIÓN
+   ============================================ */
+
+.screen-5 {
+    background: linear-gradient(135deg, #e91e63 0%, #c2185b 50%, #880e4f 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.celebration-container {
+    text-align: center;
+    color: #fff;
+    z-index: 10;
+    position: relative;
+}
+
+.hearts-explosion {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.celebration-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: bounceIn 1s ease;
+    text-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.celebration-text {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.big-heart-animation {
+    font-size: 8rem;
+    animation: heartbeat 1s ease infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.1);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+
+    75% {
+        transform: scale(1.15);
+    }
+}
+
+.love-message {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    margin-top: 30px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    display: flex;
+    justify-content: space-around;
+    font-size: 2rem;
+}
+
+.floating-hearts span {
+    animation: floatUp 3s ease-in-out infinite;
+}
+
+.floating-hearts span:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.floating-hearts span:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.floating-hearts span:nth-child(4) {
+    animation-delay: 1.5s;
+}
+
+.floating-hearts span:nth-child(5) {
+    animation-delay: 2s;
+}
+
+@keyframes floatUp {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-50px) rotate(15deg);
+        opacity: 0.7;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - DISEÑO ADAPTABLE
+   ============================================ */
+
+/* Tablets grandes y pantallas pequeñas (max 768px) */
+@media (max-width: 768px) {
+
+    .newspaper,
+    .reasons-container,
+    .question-container {
+        max-width: 95%;
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+    .valentine-title {
+        font-size: 2.2rem;
+    }
+
+    .valentine-script,
+    .san-valentin-script {
+        font-size: 3.5rem;
+    }
+
+    .big-question-title {
+        font-size: 2rem;
+        margin: 20px 0 15px;
+    }
+
+    .cupid-corner {
+        width: 60px;
+        opacity: 0.4;
+    }
+
+    .signs-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .sign-card {
+        padding: 10px 8px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Móviles grandes y tablets pequeñas (max 600px) */
+@media (max-width: 600px) {
+    .screen {
+        padding: 15px 10px;
+    }
+
+    /* Sobre */
+    .envelope {
+        width: 300px;
+        height: 210px;
+    }
+
+    .letter {
+        width: 240px;
+        height: 170px;
+        padding: 20px;
+    }
+
+    .letter-text {
+        font-size: 1rem;
+    }
+
+    .heart-button {
+        width: 50px;
+        height: 50px;
+        margin: 15px auto;
+    }
+
+    .envelope-flap {
+        height: 70px;
+        top: -65px;
+    }
+
+    .envelope.open .letter {
+        transform: translateX(-50%) translateY(-150px);
+    }
+
+    /* Periódico */
+    .newspaper-header,
+    .newspaper-subheader {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        text-align: center;
+    }
+
+    .newspaper-header span,
+    .newspaper-subheader span {
+        flex: 1 1 30%;
+        min-width: 80px;
+    }
+
+    .valentine-title {
+        font-size: 1.8rem;
+    }
+
+    .valentine-script,
+    .san-valentin-script {
+        font-size: 3rem;
+    }
+
+    .will-text {
+        font-size: 1.2rem;
+    }
+
+    .perfect-choice,
+    .must-say-yes {
+        font-size: 2rem;
+    }
+
+    .content-section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .article-text {
+        font-size: 0.75rem;
+    }
+
+    .photo-placeholder {
+        height: 100px;
+    }
+
+    .signs-cards {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .sign-card {
+        padding: 12px;
+        font-size: 0.8rem;
+    }
+
+    .coupons-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .coupon {
+        width: 85%;
+    }
+
+    .coupon-text {
+        font-size: 1.1rem;
+    }
+
+    /* Razones */
+    .number-05 {
+        font-size: 3rem;
+    }
+
+    .reasons-text {
+        font-size: 1.2rem;
+    }
+
+    .reasons-grid {
+        gap: 8px;
+    }
+
+    .reason-card {
+        padding: 12px;
+    }
+
+    .reason-card p {
+        font-size: 0.8rem;
+    }
+
+    .reason-number {
+        font-size: 1.2rem;
+    }
+
+    /* Pregunta */
+    .question-container {
+        padding: 15px;
+    }
+
+    .cupid-corner {
+        display: none;
+    }
+
+    .big-question-title {
+        font-size: 1.8rem;
+        margin: 15px 0;
+    }
+
+    .question-text p {
+        font-size: 0.9rem;
+        margin: 10px 0;
+    }
+
+    .quieres {
+        font-size: 1.5rem;
+    }
+
+    .response-btn {
+        padding: 15px 20px;
+        font-size: 0.85rem;
+    }
+
+    /* Celebración */
+    .celebration-title {
+        font-size: 2.5rem;
+    }
+
+    .big-heart-animation {
+        font-size: 5rem;
+    }
+
+    .love-message {
+        font-size: 2rem;
+    }
+
+    .celebration-text {
+        font-size: 1.1rem;
+    }
+}
+
+/* Móviles pequeños (max 400px) */
+@media (max-width: 400px) {
+    .screen {
+        padding: 10px 5px;
+    }
+
+    /* Sobre más pequeño para móviles muy pequeños */
+    .envelope {
+        width: 260px;
+        height: 185px;
+    }
+
+    .letter {
+        width: 210px;
+        height: 150px;
+        padding: 15px;
+        top: 25px;
+    }
+
+    .letter-text {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+    .heart-button {
+        width: 40px;
+        height: 40px;
+        margin: 10px auto;
+    }
+
+    .envelope-flap {
+        height: 60px;
+        top: -55px;
+    }
+
+    .envelope.open .letter {
+        transform: translateX(-50%) translateY(-130px);
+    }
+
+    .stamp {
+        width: 40px;
+        height: 50px;
+        font-size: 1.2rem;
+        top: 10px;
+        right: 10px;
+    }
+
+    .script-font {
+        font-size: 1.3rem;
+    }
+
+    .envelope-details p {
+        font-size: 0.8rem;
+    }
+
+    /* Periódico más compacto */
+    .newspaper,
+    .reasons-container,
+    .question-container {
+        padding: 10px;
+        margin: 5px;
+    }
+
+    .newspaper-header,
+    .newspaper-subheader,
+    .reasons-header,
+    .reasons-subheader,
+    .question-header,
+    .question-subheader {
+        font-size: 0.5rem;
+        gap: 3px;
+    }
+
+    .valentine-title {
+        font-size: 1.5rem;
+    }
+
+    .valentine-script,
+    .san-valentin-script {
+        font-size: 2.5rem;
+    }
+
+    .will-text {
+        font-size: 1rem;
+    }
+
+    .name-highlight {
+        font-size: 1.6rem !important;
+    }
+
+    .distribution p {
+        font-size: 0.6rem;
+    }
+
+    .perfect-choice,
+    .must-say-yes {
+        font-size: 1.8rem;
+    }
+
+    .number-05 {
+        font-size: 2.5rem;
+    }
+
+    .reasons-text {
+        font-size: 1rem;
+    }
+
+    .reasons-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .reason-card {
+        padding: 12px;
+    }
+
+    .reason-card.full-width {
+        grid-column: 1;
+    }
+
+    .reason-card p {
+        font-size: 0.8rem;
+    }
+
+    .signs-title {
+        font-size: 0.75rem;
+    }
+
+    .studies-text {
+        font-size: 0.7rem;
+    }
+
+    .continue-btn {
+        width: 90%;
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+    /* Pregunta */
+    .big-question-title {
+        font-size: 1.5rem;
+    }
+
+    .question-text {
+        max-width: 100%;
+    }
+
+    .question-text p {
+        font-size: 0.85rem;
+        margin: 8px 0;
+    }
+
+    .quieres {
+        font-size: 1.3rem;
+    }
+
+    .response-btn {
+        padding: 12px 15px;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+
+    /* Celebración */
+    .celebration-title {
+        font-size: 2rem;
+        padding: 0 10px;
+    }
+
+    .celebration-text {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    .big-heart-animation {
+        font-size: 4rem;
+    }
+
+    .love-message {
+        font-size: 1.8rem;
+    }
+
+    .floating-hearts {
+        font-size: 1.5rem;
+    }
+}
+
+/* Móviles muy pequeños (max 320px) */
+@media (max-width: 320px) {
+    .envelope {
+        width: 230px;
+        height: 165px;
+    }
+
+    .letter {
+        width: 190px;
+        height: 135px;
+        padding: 12px;
+        top: 20px;
+    }
+
+    .letter-text {
+        font-size: 0.8rem;
+    }
+
+    .heart-button {
+        width: 35px;
+        height: 35px;
+    }
+
+    .envelope-flap {
+        height: 50px;
+        top: -45px;
+    }
+
+    .envelope.open .letter {
+        transform: translateX(-50%) translateY(-115px);
+    }
+
+    .valentine-title {
+        font-size: 1.3rem;
+    }
+
+    .valentine-script,
+    .san-valentin-script {
+        font-size: 2rem;
+    }
+
+    .perfect-choice,
+    .must-say-yes {
+        font-size: 1.5rem;
+    }
+
+    .celebration-title {
+        font-size: 1.7rem;
+    }
+
+    .love-message {
+        font-size: 1.5rem;
+    }
+
+    .big-heart-animation {
+        font-size: 3.5rem;
+    }
+}
+
+/* Landscape en móviles */
+@media (max-height: 500px) and (orientation: landscape) {
+    .screen {
+        min-height: auto;
+        padding: 20px 10px;
+    }
+
+    .envelope {
+        width: 280px;
+        height: 180px;
+    }
+
+    .letter {
+        width: 230px;
+        height: 140px;
+        padding: 15px;
+    }
+
+    .envelope.open .letter {
+        transform: translateX(-50%) translateY(-120px);
+    }
+
+    .big-heart-animation {
+        font-size: 4rem;
+    }
+
+    .celebration-title {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .celebration-text {
+        margin-bottom: 15px;
+    }
+
+    .love-message {
+        margin-top: 15px;
+    }
+}
+
+/* ============================================
+   BOTÓN DE MÚSICA
+   ============================================ */
+
+.music-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+    border: none;
+    cursor: pointer;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(139, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    z-index: 9999;
+    color: #fff;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(139, 0, 0, 0.5);
+}
+
+.music-btn.playing {
+    animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 8px 25px rgba(139, 0, 0, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 8px 35px rgba(198, 40, 40, 0.6), 0 0 20px rgba(198, 40, 40, 0.3);
+    }
+}
+
+@media (max-width: 480px) {
+    .music-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.4rem;
+        bottom: 20px;
+        right: 20px;
+    }
+}
